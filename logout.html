@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Logout – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --primary: #22c55e; --accent: #4ade80;
+  --bg: #0f172a; --bg2: #1e293b;
+  --surface: rgba(255,255,255,0.07); --surface2: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.12);
+  --text: #f1f5f9; --text2: #94a3b8; --text3: #64748b;
+  --danger: #ef4444;
+}
+.light-mode {
+  --bg: #f0fdf4; --bg2: #ffffff;
+  --surface: rgba(0,0,0,0.04); --surface2: rgba(0,0,0,0.08);
+  --border: rgba(0,0,0,0.1); --text: #0f172a; --text2: #475569;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; transition: background 0.4s, color 0.4s;
+  overflow: hidden;
+}
+h1,h2,h3 { font-family: 'Poppins', sans-serif; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: 'Inter', sans-serif; }
+
+/* PARTICLES BG */
+.bg-particles { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%; background: var(--primary); opacity: 0.25;
+  animation: particleFloat var(--dur, 6s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes particleFloat {
+  0%,100% { transform: translateY(0) translateX(0); }
+  33%      { transform: translateY(-30px) translateX(15px); }
+  66%      { transform: translateY(20px) translateX(-15px); }
+}
+
+/* BG GLOW */
+.bg-glow {
+  position: fixed; border-radius: 50%; filter: blur(100px);
+  z-index: 0; pointer-events: none;
+}
+.glow1 { width: 600px; height: 600px; background: rgba(34,197,94,0.06); top: -200px; left: -200px; }
+.glow2 { width: 500px; height: 500px; background: rgba(239,68,68,0.04); bottom: -150px; right: -150px; }
+
+/* PAGE LAYOUT */
+.logout-page {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px; position: relative; z-index: 1;
+}
+
+/* CARD */
+.logout-card {
+  width: 100%; max-width: 480px;
+  background: var(--surface);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px; border: 1px solid var(--border);
+  padding: 56px 48px; text-align: center;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  animation: cardIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; overflow: hidden;
+}
+@keyframes cardIn { from{opacity:0;transform:scale(0.88) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+/* Card top accent line */
+.logout-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), transparent);
+}
+
+/* LOGO */
+.logo-wrap { margin-bottom: 40px; }
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Poppins',sans-serif; font-size: 1.4rem; font-weight: 700;
+}
+.logo-icon { color: var(--primary); font-size: 1.6rem; animation: leafPulse 2s ease-in-out infinite; }
+.accent { color: var(--primary); }
+@keyframes leafPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+/* ICON */
+.logout-icon-wrap {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(239,68,68,0.1); border: 2px solid rgba(239,68,68,0.3);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 28px;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+@keyframes iconFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.logout-icon-wrap i { font-size: 2.2rem; color: var(--danger); }
+
+/* TITLE */
+.logout-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+.logout-desc { font-size: 0.95rem; color: var(--text2); line-height: 1.7; margin-bottom: 40px; }
+.logout-desc strong { color: var(--text); }
+.logout-desc .user-name-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
+  padding: 3px 12px; border-radius: 20px; color: var(--primary);
+  font-weight: 600; font-size: 0.88rem; margin: 8px 0; white-space: nowrap;
+}
+
+/* STAT ROW */
+.logout-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin-bottom: 36px;
+}
+.stat-mini {
+  padding: 14px 10px; border-radius: 12px;
+  background: var(--surface2); border: 1px solid var(--border); text-align: center;
+}
+.stat-mini-val { font-family:'Poppins',sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--primary); display: block; }
+.stat-mini-label { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
+
+/* BUTTONS */
+.logout-actions { display: flex; flex-direction: column; gap: 12px; }
+.btn-logout-confirm {
+  width: 100%; padding: 16px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white; font-weight: 700; font-size: 1rem;
+  transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 4px 18px rgba(239,68,68,0.3);
+}
+.btn-logout-confirm:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(239,68,68,0.5); }
+.btn-logout-confirm.loading { opacity: 0.7; pointer-events: none; }
+
+.btn-cancel {
+  width: 100%; padding: 15px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-weight: 600; font-size: 0.95rem;
+  transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-cancel:hover { background: var(--surface2); border-color: var(--primary); color: var(--primary); }
+
+.btn-stay {
+  width: 100%; padding: 13px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #0f172a; font-weight: 700; font-size: 0.95rem;
+  transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 18px rgba(34,197,94,0.25);
+}
+.btn-stay:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,0.45); }
+
+/* DIVIDER */
+.logout-divider {
+  display: flex; align-items: center; gap: 12px; color: var(--text3); font-size: 0.8rem; margin: 4px 0;
+}
+.logout-divider::before, .logout-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* FOOTER NOTE */
+.logout-note {
+  margin-top: 28px; font-size: 0.78rem; color: var(--text3);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.logout-note i { color: var(--primary); }
+
+/* SUCCESS SCREEN */
+.success-screen {
+  display: none; text-align: center;
+  animation: cardIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.success-screen.show { display: block; }
+.logout-form.hide { display: none; }
+
+.success-icon {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(34,197,94,0.12); border: 2px solid rgba(34,197,94,0.35);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+}
+.success-icon i { font-size: 2.4rem; color: var(--primary); }
+.success-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; }
+.success-desc { font-size: 0.9rem; color: var(--text2); margin-bottom: 32px; line-height: 1.7; }
+.redirect-bar {
+  height: 5px; background: var(--border); border-radius: 3px;
+  overflow: hidden; margin-bottom: 20px;
+}
+.redirect-fill {
+  height: 100%; background: linear-gradient(90deg,var(--primary),var(--accent));
+  border-radius: 3px; width: 0%; transition: width 3s linear;
+}
+.redirect-text { font-size: 0.82rem; color: var(--text3); }
+
+/* DARK MODE TOGGLE */
+.theme-btn {
+  position: fixed; top: 20px; right: 20px;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; z-index: 10; transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* NOTIFICATION */
+.notification {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  padding: 12px 24px; border-radius: 12px;
+  background: var(--bg2); border: 1px solid var(--primary);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3); z-index: 9999;
+  display: flex; align-items: center; gap: 10px; font-size: 0.88rem;
+  animation: slideDown 0.4s ease; white-space: nowrap;
+}
+@keyframes slideDown { from{opacity:0;transform:translateX(-50%) translateY(-20px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+.notification i { color: var(--primary); }
+
+/* RESPONSIVE */
+@media(max-width:480px) {
+  .logout-card { padding: 40px 24px; border-radius: 20px; }
+  .logout-stats { grid-template-columns: 1fr; gap: 8px; }
+  .logout-title { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body class="dark-mode" id="appBody">
+
+<!-- Background elements -->
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+<div class="bg-particles" id="particles"></div>
+
+<!-- Dark mode toggle -->
+<button class="theme-btn" id="themeToggle" title="Toggle Theme">
+  <i class="fas fa-moon"></i>
+</button>
+
+<!-- Main Page -->
+<div class="logout-page">
+  <div class="logout-card">
+
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <a href="index.html" class="logo">
+        <i class="fas fa-leaf logo-icon"></i>
+        <span>GreenShift <span class="accent">AI</span></span>
+      </a>
+    </div>
+
+    <!-- Logout Form -->
+    <div class="logout-form" id="logoutForm">
+
+      <!-- Icon -->
+      <div class="logout-icon-wrap">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+
+      <!-- Title -->
+      <h2 class="logout-title">Ready to Leave? 👋</h2>
+      <p class="logout-desc">
+        You're about to logout from <strong>GreenShift AI</strong>.<br/>
+        <span class="user-name-badge" id="userNameBadge">
+          <i class="fas fa-user-circle"></i>
+          <span id="userNameText">User</span>
+        </span><br/>
+        Your data is saved locally and will be here when you return! 🌿
+      </p>
+
+      <!-- User Stats -->
+      <div class="logout-stats">
+        <div class="stat-mini">
+          <span class="stat-mini-val" id="statCarbon">--</span>
+          <span class="stat-mini-label">tons CO₂/yr</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-val" id="statScore">--</span>
+          <span class="stat-mini-label">Eco Score</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-val" id="statCalcs">0</span>
+          <span class="stat-mini-label">Calculations</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="logout-actions">
+        <!-- Stay button -->
+        <button class="btn-stay" onclick="stayLoggedIn()">
+          <i class="fas fa-leaf"></i> Stay – Keep Tracking!
+        </button>
+
+        <div class="logout-divider">or</div>
+
+        <!-- Confirm logout -->
+        <button class="btn-logout-confirm" id="logoutBtn" onclick="confirmLogout()">
+          <i class="fas fa-sign-out-alt"></i> Yes, Logout
+        </button>
+
+        <!-- Go to another page -->
+        <button class="btn-cancel" onclick="window.location.href='dashboard.html'">
+          <i class="fas fa-chart-pie"></i> Go to Dashboard
+        </button>
+      </div>
+
+      <!-- Note -->
+      <p class="logout-note">
+        <i class="fas fa-shield-alt"></i>
+        Your data stays safe in your browser. We never store data on servers.
+      </p>
+    </div>
+
+    <!-- Success Screen (shown after logout) -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h2 class="success-title">Logged Out! 🌿</h2>
+      <p class="success-desc">
+        You've been safely logged out of GreenShift AI.<br/>
+        Thank you for caring about the planet!<br/>
+        <strong style="color:var(--primary)">Every action counts. 🌍</strong>
+      </p>
+      <div class="redirect-bar">
+        <div class="redirect-fill" id="redirectFill"></div>
+      </div>
+      <p class="redirect-text">Redirecting to login page...</p>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+        <button class="btn-stay" onclick="window.location.href='login.html'">
+          <i class="fas fa-sign-in-alt"></i> Login Again
+        </button>
+        <button class="btn-cancel" onclick="window.location.href='index.html'">
+          <i class="fas fa-home"></i> Go to Home
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  LOGOUT PAGE – FULL JAVASCRIPT
+// ============================================================
+
+// ---- DARK MODE ----
+function applyTheme(theme) {
+  const body = document.getElementById('appBody');
+  body.className = theme === 'dark' ? 'dark-mode' : 'light-mode';
+  const icon = document.querySelector('#themeToggle i');
+  if (icon) icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('gs_theme', theme);
+}
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = document.getElementById('appBody').classList.contains('dark-mode');
+  applyTheme(isDark ? 'light' : 'dark');
+});
+applyTheme(localStorage.getItem('gs_theme') || 'dark');
+
+// ---- PARTICLES ----
+function createParticles() {
+  const c = document.getElementById('particles');
+  if (!c) return;
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 2 + Math.random() * 5;
+    p.style.cssText = `
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      --dur:${6+Math.random()*8}s;--delay:${-Math.random()*10}s;
+      opacity:${0.1+Math.random()*0.25};
+    `;
+    c.appendChild(p);
+  }
+}
+
+// ---- LOAD USER DATA ----
+function loadUserData() {
+  const user   = JSON.parse(localStorage.getItem('gs_user')       || 'null');
+  const result = JSON.parse(localStorage.getItem('gs_lastResult') || 'null');
+  const history = JSON.parse(localStorage.getItem('gs_history')   || '[]');
+
+  // If not logged in, redirect to login
+  if (!user) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Display user name
+  const nameEl = document.getElementById('userNameText');
+  if (nameEl) nameEl.textContent = user.name || user.email;
+
+  // Stats
+  if (result) {
+    document.getElementById('statCarbon').textContent = result.total + 't';
+    document.getElementById('statScore').textContent  = result.ecoScore;
+  }
+  document.getElementById('statCalcs').textContent = history.length;
+}
+
+// ---- STAY LOGGED IN ----
+function stayLoggedIn() {
+  // Go back to previous page or dashboard
+  if (document.referrer && !document.referrer.includes('logout')) {
+    window.location.href = document.referrer;
+  } else {
+    window.location.href = 'dashboard.html';
+  }
+}
+
+// ---- CONFIRM LOGOUT ----
+function confirmLogout() {
+  const btn = document.getElementById('logoutBtn');
+
+  // Show loading state
+  btn.classList.add('loading');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging out...';
+
+  setTimeout(() => {
+    // Clear session
+    localStorage.removeItem('gs_user');
+
+    // Show success screen
+    document.getElementById('logoutForm').classList.add('hide');
+    document.getElementById('successScreen').classList.add('show');
+
+    // Progress bar
+    const fill = document.getElementById('redirectFill');
+    if (fill) setTimeout(() => { fill.style.width = '100%'; }, 100);
+
+    // Auto redirect after 3 seconds
+    setTimeout(() => {
+      window.location.href = 'login.html';
+    }, 3200);
+  }, 800);
+}
+
+// ---- KEYBOARD SHORTCUTS ----
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') stayLoggedIn();
+  if (e.key === 'Enter' && !document.getElementById('successScreen').classList.contains('show')) {
+    confirmLogout();
+  }
+});
+
+// ---- INIT ----
+window.addEventListener('load', () => {
+  createParticles();
+  loadUserData();
+});
+</script>
+</body>
+</html>

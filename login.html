@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Login – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body class="dark-mode" id="appBody">
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a>
+    <div class="nav-actions"><button id="darkModeToggle" class="icon-btn"><i class="fas fa-moon"></i></button></div>
+  </div>
+</nav>
+<div class="auth-page">
+  <div class="auth-card glass fade-in">
+    <div class="auth-logo"><a href="index.html" class="logo" style="justify-content:center;display:flex"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a></div>
+    <h2 class="auth-title">Welcome Back 👋</h2>
+    <p class="auth-sub">Sign in to your GreenShift AI account</p>
+    <div class="form-group" id="fg-email">
+      <label for="loginEmail">Email Address</label>
+      <input type="email" id="loginEmail" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-email')" autocomplete="email"/>
+      <div class="error-msg" id="err-email">Please enter a valid email.</div>
+    </div>
+    <div class="form-group" id="fg-pass" style="position:relative">
+      <label for="loginPass">Password</label>
+      <input type="password" id="loginPass" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-pass')" style="padding-right:48px"/>
+      <button class="toggle-pass" onclick="togglePassVis('loginPass',this)" type="button"><i class="fas fa-eye"></i></button>
+      <div class="error-msg" id="err-pass">Password must be at least 6 characters.</div>
+    </div>
+    <div class="form-row">
+      <label class="check-label"><input type="checkbox" id="rememberMe"/> Remember me</label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+    <button class="auth-btn" onclick="handleLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
+    <div class="auth-divider">or</div>
+    <p class="auth-footer-link">Don't have an account? <a href="register.html">Create one</a></p>
+    <p style="margin-top:16px;font-size:0.8rem;color:var(--text3);text-align:center"><i class="fas fa-info-circle"></i> Demo: any email + any password (6+ chars)</p>
+  </div>
+</div>
+<div class="notification" id="notification" style="display:none"><i class="fas fa-check-circle"></i><span id="notifText">Success</span></div>
+<script src="js/darkmode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

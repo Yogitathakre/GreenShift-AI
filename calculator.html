@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Carbon Calculator – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body class="dark-mode" id="appBody">
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html"  ="logo"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html" class="active">Carbon Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="history.html">History</a></li>
+      <li id="authNavItem"><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+    <script>
+  (function() {
+    var user = localStorage.getItem('gs_user');
+    var item = document.getElementById('authNavItem');
+    if (!item) return;
+    if (user) {
+      item.innerHTML =
+        '<a href="logout.html" style="display:inline-flex;' +
+        'align-items:center;gap:7px;padding:8px 18px;' +
+        'border-radius:8px;font-weight:600;' +
+        'background:rgba(239,68,68,0.12);' +
+        'color:#ef4444;' +
+        'border:1px solid rgba(239,68,68,0.3);">' +
+        '<i class="fas fa-sign-out-alt"></i> Logout</a>';
+    }
+  })();
+</script>
+   <div class="nav-actions">
+      <button id="darkModeToggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="calc-container">
+  <div class="calc-header">
+    <span class="section-tag">AI Carbon Analysis</span>
+    <h1 class="section-title">Carbon Footprint <span class="gradient-text">Calculator</span></h1>
+    <p style="color:var(--text2)">Complete all 5 steps for a detailed AI-powered analysis of your carbon emissions.</p>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-steps" id="progressSteps">
+      <div class="prog-step active" data-step="1"><div class="prog-circle">1</div><div class="prog-label">Transport</div></div>
+      <div class="prog-line" id="pline1"></div>
+      <div class="prog-step" data-step="2"><div class="prog-circle">2</div><div class="prog-label">Energy</div></div>
+      <div class="prog-line" id="pline2"></div>
+      <div class="prog-step" data-step="3"><div class="prog-circle">3</div><div class="prog-label">Food</div></div>
+      <div class="prog-line" id="pline3"></div>
+      <div class="prog-step" data-step="4"><div class="prog-circle">4</div><div class="prog-label">Lifestyle</div></div>
+      <div class="prog-line" id="pline4"></div>
+      <div class="prog-step" data-step="5"><div class="prog-circle">5</div><div class="prog-label">Waste</div></div>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:20%"></div></div>
+    <div class="progress-text" id="progressText">Step 1 of 5 – Transport</div>
+  </div>
+
+  <!-- STEP 1: Transport -->
+  <div class="calc-step active" id="step-1">
+    <div class="step-card glass">
+      <div class="step-title">
+        <div class="step-num-badge">01</div>
+        <div class="step-title-text"><h2>🚗 Transport</h2><p>Enter your weekly/annual travel habits</p></div>
+      </div>
+      <div class="calc-field"><label class="calc-label">Car travel <span>(km per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="t_car" placeholder="0" min="0"/><span class="input-unit">km/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Fuel type</label><select class="calc-input" id="t_fuel"><option value="petrol">Petrol / Gasoline</option><option value="diesel">Diesel</option><option value="cng">CNG / Natural Gas</option><option value="electric">Electric Vehicle</option><option value="hybrid">Hybrid</option></select></div>
+      <div class="calc-field"><label class="calc-label">Two-wheeler travel <span>(km per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="t_bike" placeholder="0" min="0"/><span class="input-unit">km/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Bus/Train travel <span>(km per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="t_public" placeholder="0" min="0"/><span class="input-unit">km/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Flights per year</label><div class="input-with-unit"><input type="number" class="calc-input" id="t_flights" placeholder="0" min="0"/><span class="input-unit">flights</span></div></div>
+      <div class="calc-field"><label class="calc-label">Flight type</label><select class="calc-input" id="t_flighttype"><option value="domestic">Domestic (avg 1000 km)</option><option value="short">Short Haul (&lt;3000 km)</option><option value="long">Long Haul (&gt;3000 km)</option></select></div>
+    </div>
+    <div class="calc-actions"><div></div><button class="btn-calc-next" onclick="nextStep(2)">Next: Energy <i class="fas fa-arrow-right"></i></button></div>
+  </div>
+
+  <!-- STEP 2: Energy -->
+  <div class="calc-step" id="step-2">
+    <div class="step-card glass">
+      <div class="step-title">
+        <div class="step-num-badge">02</div>
+        <div class="step-title-text"><h2>⚡ Energy</h2><p>Your home energy consumption</p></div>
+      </div>
+      <div class="calc-field"><label class="calc-label">Monthly electricity usage <span>(kWh)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="e_elec" placeholder="0" min="0"/><span class="input-unit">kWh/mo</span></div></div>
+      <div class="calc-field"><label class="calc-label">AC usage <span>(hours per day)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="e_ac" placeholder="0" min="0" max="24"/><span class="input-unit">hrs/day</span></div></div>
+      <div class="calc-field"><label class="calc-label">Number of refrigerators</label><select class="calc-input" id="e_fridge"><option value="0">None</option><option value="1" selected>1 (Standard)</option><option value="2">2 or more</option></select></div>
+      <div class="calc-field"><label class="calc-label">Washing machine cycles <span>(per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="e_wash" placeholder="0" min="0"/><span class="input-unit">cycles/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Water heater usage <span>(hours per day)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="e_heater" placeholder="0" min="0" max="24"/><span class="input-unit">hrs/day</span></div></div>
+      <div class="calc-field"><label class="calc-label">Energy source</label><select class="calc-input" id="e_source"><option value="grid">Grid Electricity</option><option value="solar">Solar + Grid</option><option value="fullsolar">100% Solar</option><option value="renewable">Green Tariff / Renewable</option></select></div>
+    </div>
+    <div class="calc-actions"><button class="btn-calc-back" onclick="nextStep(1)"><i class="fas fa-arrow-left"></i> Back</button><button class="btn-calc-next" onclick="nextStep(3)">Next: Food <i class="fas fa-arrow-right"></i></button></div>
+  </div>
+
+  <!-- STEP 3: Food -->
+  <div class="calc-step" id="step-3">
+    <div class="step-card glass">
+      <div class="step-title">
+        <div class="step-num-badge">03</div>
+        <div class="step-title-text"><h2>🥗 Food</h2><p>Your dietary habits and food consumption</p></div>
+      </div>
+      <div class="calc-field">
+        <label class="calc-label">Diet type</label>
+        <div class="diet-options">
+          <button class="diet-btn" id="diet-veg" onclick="selectDiet('veg')"><i class="fas fa-leaf"></i>Vegetarian</button>
+          <button class="diet-btn" id="diet-egg" onclick="selectDiet('egg')"><i class="fas fa-egg"></i>Eggetarian</button>
+          <button class="diet-btn selected" id="diet-non" onclick="selectDiet('non')"><i class="fas fa-drumstick-bite"></i>Non-Vegetarian</button>
+        </div>
+        <input type="hidden" id="f_diet" value="non"/>
+      </div>
+      <div class="calc-field"><label class="calc-label">Beef/Mutton meals <span>(per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="f_red" placeholder="0" min="0"/><span class="input-unit">meals/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Dairy consumption <span>(glasses/day)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="f_dairy" placeholder="0" min="0"/><span class="input-unit">glasses/day</span></div></div>
+      <div class="calc-field"><label class="calc-label">Packaged food meals <span>(per week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="f_packaged" placeholder="0" min="0"/><span class="input-unit">meals/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Food waste level</label><select class="calc-input" id="f_waste"><option value="low">Low – I rarely waste food</option><option value="medium" selected>Medium – Some waste</option><option value="high">High – Significant waste</option></select></div>
+    </div>
+    <div class="calc-actions"><button class="btn-calc-back" onclick="nextStep(2)"><i class="fas fa-arrow-left"></i> Back</button><button class="btn-calc-next" onclick="nextStep(4)">Next: Lifestyle <i class="fas fa-arrow-right"></i></button></div>
+  </div>
+
+  <!-- STEP 4: Lifestyle -->
+  <div class="calc-step" id="step-4">
+    <div class="step-card glass">
+      <div class="step-title">
+        <div class="step-num-badge">04</div>
+        <div class="step-title-text"><h2>🛍️ Lifestyle</h2><p>Your shopping and consumption habits</p></div>
+      </div>
+      <div class="calc-field"><label class="calc-label">New clothing purchases <span>(items/month)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="l_clothes" placeholder="0" min="0"/><span class="input-unit">items/mo</span></div></div>
+      <div class="calc-field"><label class="calc-label">Electronics purchases <span>(devices/year)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="l_electronics" placeholder="0" min="0"/><span class="input-unit">devices/yr</span></div></div>
+      <div class="calc-field"><label class="calc-label">Online deliveries <span>(orders/week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="l_delivery" placeholder="0" min="0"/><span class="input-unit">orders/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Streaming subscriptions</label><select class="calc-input" id="l_streaming"><option value="0">None</option><option value="1">1 service</option><option value="2">2–3 services</option><option value="3">4+ services</option></select></div>
+      <div class="calc-field"><label class="calc-label">Hotel stays <span>(nights/year)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="l_hotel" placeholder="0" min="0"/><span class="input-unit">nights/yr</span></div></div>
+    </div>
+    <div class="calc-actions"><button class="btn-calc-back" onclick="nextStep(3)"><i class="fas fa-arrow-left"></i> Back</button><button class="btn-calc-next" onclick="nextStep(5)">Next: Waste <i class="fas fa-arrow-right"></i></button></div>
+  </div>
+
+  <!-- STEP 5: Waste -->
+  <div class="calc-step" id="step-5">
+    <div class="step-card glass">
+      <div class="step-title">
+        <div class="step-num-badge">05</div>
+        <div class="step-title-text"><h2>♻️ Waste</h2><p>Your waste generation and recycling habits</p></div>
+      </div>
+      <div class="calc-field"><label class="calc-label">Recycling habit</label><select class="calc-input" id="w_recycle"><option value="none">No recycling</option><option value="some" selected>Recycle some items</option><option value="most">Recycle most items</option><option value="all">Fully committed recycler</option></select></div>
+      <div class="calc-field"><label class="calc-label">Single-use plastic usage</label><select class="calc-input" id="w_plastic"><option value="high">High – Use regularly</option><option value="medium" selected>Medium – Sometimes</option><option value="low">Low – Avoid mostly</option><option value="none">None – Zero plastic</option></select></div>
+      <div class="calc-field"><label class="calc-label">Garbage bags generated <span>(bags/week)</span></label><div class="input-with-unit"><input type="number" class="calc-input" id="w_garbage" placeholder="0" min="0"/><span class="input-unit">bags/wk</span></div></div>
+      <div class="calc-field"><label class="calc-label">Composting habit</label><select class="calc-input" id="w_compost"><option value="no">No composting</option><option value="partial">Partial composting</option><option value="full">Full home composting</option></select></div>
+    </div>
+    <div class="calc-actions">
+      <button class="btn-calc-back" onclick="nextStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+      <button class="btn-calc-next" onclick="calculateAndGoToResult()" style="background:linear-gradient(135deg,#22c55e,#16a34a)"><i class="fas fa-brain"></i> Analyze with AI</button>
+    </div>
+  </div>
+</div>
+
+<div class="notification" id="notification" style="display:none"><i class="fas fa-check-circle"></i><span id="notifText">Success</span></div>
+<script src="js/darkmode.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Results – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+/* ============================================================
+   GREENSHIFT AI – RESULT PAGE (FULL STYLES INCLUDED)
+   Simulator Fixed + Logout Added
+============================================================ */
+:root {
+  --primary: #22c55e;
+  --accent: #4ade80;
+  --bg: #0f172a;
+  --bg2: #1e293b;
+  --surface: rgba(255,255,255,0.07);
+  --surface2: rgba(255,255,255,0.13);
+  --border: rgba(255,255,255,0.12);
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --danger: #ef4444;
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.light-mode {
+  --bg: #f0fdf4; --bg2: #ffffff;
+  --surface: rgba(0,0,0,0.04); --surface2: rgba(0,0,0,0.08);
+  --border: rgba(0,0,0,0.1); --text: #0f172a;
+  --text2: #475569; --text3: #94a3b8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; transition: background 0.4s, color 0.4s;
+}
+h1,h2,h3,h4 { font-family: 'Poppins', sans-serif; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: 'Inter', sans-serif; }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 14px 0; backdrop-filter: blur(14px);
+  background: rgba(15,23,42,0.88);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.light-mode .navbar { background: rgba(240,253,244,0.92); }
+.nav-container {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Poppins',sans-serif; font-size: 1.35rem; font-weight: 700; }
+.logo-icon { color: var(--primary); font-size: 1.5rem; animation: leafPulse 2s ease-in-out infinite; }
+.accent { color: var(--primary); }
+@keyframes leafPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  display: block; padding: 7px 14px; border-radius: 8px;
+  font-size: 0.88rem; font-weight: 500; color: var(--text2); transition: var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); background: rgba(34,197,94,0.1); }
+.btn-nav {
+  background: var(--primary) !important; color: #0f172a !important;
+  border-radius: 8px !important; padding: 7px 18px !important; font-weight: 600 !important;
+}
+.btn-nav:hover { background: var(--accent) !important; transform: translateY(-1px); }
+.btn-logout {
+  background: rgba(239,68,68,0.12) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239,68,68,0.3) !important;
+  border-radius: 8px !important; padding: 7px 18px !important; font-weight: 600 !important;
+}
+.btn-logout:hover { background: rgba(239,68,68,0.25) !important; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* GLASS */
+.glass {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+
+/* GRADIENT TEXT */
+.gradient-text {
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* SECTION TAG */
+.section-tag {
+  display: inline-block; background: rgba(34,197,94,0.12); color: var(--primary);
+  padding: 5px 14px; border-radius: 50px; font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  color: #0f172a; padding: 13px 26px; border-radius: 12px;
+  font-weight: 700; font-size: 0.92rem; transition: var(--transition); border: none;
+  box-shadow: 0 4px 18px rgba(34,197,94,0.28);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(34,197,94,0.45); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); color: var(--text); padding: 13px 26px;
+  border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+  transition: var(--transition); border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface2); border-color: var(--primary); color: var(--primary); }
+
+/* RESULT CONTAINER */
+.result-container { max-width: 1000px; margin: 0 auto; padding: 100px 24px 60px; }
+
+/* RESULT HEADER */
+.result-header { text-align: center; margin-bottom: 40px; }
+.result-header .section-tag { margin-bottom: 12px; }
+.result-header h1 { font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 700; margin-bottom: 24px; }
+
+/* SCORE RING */
+.result-score-ring {
+  width: 200px; height: 200px; margin: 0 auto 8px;
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.score-center { text-align: center; position: relative; z-index: 1; }
+.score-val { font-family:'Poppins',sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--primary); display: block; }
+.score-unit { font-size: 0.82rem; color: var(--text2); }
+
+/* RESULT CARDS */
+.result-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 28px; }
+.result-card { padding: 24px; text-align: center; transition: var(--transition); }
+.result-card:hover { transform: translateY(-4px); }
+.result-card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.result-card-val {
+  font-family: 'Poppins',sans-serif; font-size: 1.8rem;
+  font-weight: 800; color: var(--primary); margin-bottom: 4px;
+}
+.result-card-label { font-size: 0.83rem; color: var(--text2); }
+.eco-level-tag { font-size: 0.8rem; color: var(--primary); margin-top: 6px; font-weight: 600; }
+
+/* CHARTS */
+.result-charts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; margin-bottom: 28px; }
+.chart-card { padding: 22px; }
+.chart-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.chart-title i { color: var(--primary); }
+.chart-wrap { position: relative; height: 250px; }
+
+/* INSIGHT SECTION */
+.insight-section { padding: 28px; margin-bottom: 28px; }
+.insight-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; }
+.insight-title i { color: var(--primary); }
+.insight-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 16px; border-radius: 10px; background: var(--surface2);
+  margin-bottom: 10px; transition: var(--transition);
+}
+.insight-item:hover { border: 1px solid rgba(34,197,94,0.2); }
+.insight-item i { color: var(--primary); margin-top: 3px; font-size: 1rem; flex-shrink: 0; }
+.insight-item p { font-size: 0.88rem; color: var(--text2); line-height: 1.65; }
+.insight-item strong { color: var(--text); }
+
+/* ============================================================
+   SIMULATOR – FULLY WORKING
+============================================================ */
+.simulator-section { padding: 32px; margin-bottom: 28px; }
+.sim-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.sim-title i { color: var(--primary); }
+.sim-sub { font-size: 0.87rem; color: var(--text2); margin-bottom: 28px; line-height: 1.6; }
+
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+.sim-item {
+  background: var(--surface2); border-radius: 12px;
+  padding: 18px 20px; border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.sim-item:hover { border-color: rgba(34,197,94,0.3); }
+
+.sim-item-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+}
+.sim-item-label { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.sim-item-label i { color: var(--primary); width: 16px; }
+.sim-item-val {
+  font-size: 0.85rem; color: var(--primary); font-weight: 700;
+  background: rgba(34,197,94,0.1); padding: 3px 10px;
+  border-radius: 20px; border: 1px solid rgba(34,197,94,0.2);
+  min-width: 48px; text-align: center;
+}
+
+/* Custom slider styling */
+.sim-slider {
+  width: 100%; height: 8px;
+  -webkit-appearance: none; appearance: none;
+  background: var(--border); border-radius: 4px;
+  outline: none; cursor: pointer;
+  position: relative;
+}
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.2), 0 3px 10px rgba(34,197,94,0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sim-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px rgba(34,197,94,0.25), 0 5px 16px rgba(34,197,94,0.6);
+}
+.sim-slider::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  cursor: pointer;
+}
+.sim-slider-track { position: relative; }
+.sim-saving-mini { font-size: 0.75rem; color: var(--text3); margin-top: 8px; }
+.sim-saving-mini.active { color: var(--primary); }
+
+/* Result Box */
+.sim-result-box {
+  border-radius: 14px; padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(74,222,128,0.04));
+  border: 2px solid rgba(34,197,94,0.25);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+  align-items: center; text-align: center;
+  transition: var(--transition);
+}
+.sim-result-col { }
+.sim-result-label { font-size: 0.8rem; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.sim-result-val {
+  font-family: 'Poppins',sans-serif; font-size: 1.8rem; font-weight: 800;
+  color: var(--primary); margin-bottom: 2px;
+}
+.sim-result-val.original { color: var(--text2); font-size: 1.4rem; }
+.sim-result-val.saving { color: var(--accent); }
+.sim-result-sub { font-size: 0.75rem; color: var(--text3); }
+.sim-arrow { font-size: 1.5rem; color: var(--primary); }
+.sim-no-data {
+  text-align: center; padding: 40px; color: var(--text3);
+}
+.sim-no-data i { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+.sim-no-data a { color: var(--primary); }
+
+/* Reset button */
+.sim-reset-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); padding: 8px 16px; border-radius: 8px;
+  font-size: 0.8rem; transition: var(--transition); margin-top: 16px;
+}
+.sim-reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+/* MAP */
+.map-section { padding: 28px; margin-bottom: 28px; }
+#leafletMap { height: 320px; border-radius: 12px; overflow: hidden; margin-top: 16px; }
+
+/* ACTION BUTTONS */
+.result-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+
+/* NOTIFICATION */
+.notification {
+  position: fixed; top: 88px; right: 22px; padding: 13px 18px;
+  border-radius: 12px; background: var(--bg2); border: 1px solid var(--border);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3); z-index: 5000;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; max-width: 320px;
+  animation: slideInRight 0.4s ease;
+}
+.notification.success { border-color: var(--primary); }
+.notification.error { border-color: var(--danger); }
+.notification.success i { color: var(--primary); }
+.notification.error i { color: var(--danger); }
+@keyframes slideInRight { from{opacity:0;transform:translateX(80px)} to{opacity:1;transform:translateX(0)} }
+
+/* LOGOUT PAGE */
+.logout-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.logout-overlay.show { display: flex; }
+.logout-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 48px 40px; text-align: center;
+  max-width: 420px; width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: scaleIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes scaleIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+.logout-icon {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px;
+  background: rgba(239,68,68,0.12); border: 2px solid rgba(239,68,68,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: #ef4444;
+}
+.logout-card h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+.logout-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.6; margin-bottom: 32px; }
+.logout-actions { display: flex; gap: 14px; justify-content: center; }
+.btn-cancel {
+  padding: 12px 28px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.9rem;
+  transition: var(--transition);
+}
+.btn-cancel:hover { background: var(--surface2); }
+.btn-logout-confirm {
+  padding: 12px 28px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg,#ef4444,#dc2626);
+  color: white; font-weight: 700; font-size: 0.9rem;
+  transition: var(--transition); box-shadow: 0 4px 16px rgba(239,68,68,0.3);
+}
+.btn-logout-confirm:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239,68,68,0.5); }
+
+/* CHATBOT */
+.chatbot-widget { position: fixed; bottom: 28px; right: 28px; z-index: 998; }
+.chatbot-toggle {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  color: #0f172a; border: none; font-size: 1.3rem;
+  box-shadow: 0 4px 18px rgba(34,197,94,0.4); transition: var(--transition); position: relative;
+}
+.chatbot-toggle:hover { transform: scale(1.1); }
+.chat-badge {
+  position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%;
+  background: #ef4444; color: white; font-size: 0.68rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.chatbot-box {
+  position: absolute; bottom: 72px; right: 0; width: 340px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4); display: none; flex-direction: column; overflow: hidden;
+}
+.chatbot-box.open { display: flex; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.chatbot-header {
+  padding: 14px 18px; background: linear-gradient(135deg,var(--primary),var(--accent));
+  display: flex; align-items: center; justify-content: space-between;
+}
+.chatbot-title { display: flex; align-items: center; gap: 8px; color: #0f172a; font-weight: 700; font-size: 0.9rem; }
+.chatbot-close { background: rgba(0,0,0,0.1); border: none; color: #0f172a; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.chatbot-messages { flex: 1; max-height: 260px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { display: flex; max-width: 85%; }
+.chat-msg.bot { align-self: flex-start; }
+.chat-msg.user { align-self: flex-end; }
+.msg-bubble { padding: 9px 13px; border-radius: 13px; font-size: 0.83rem; line-height: 1.5; }
+.bot .msg-bubble { background: var(--surface2); color: var(--text); border-bottom-left-radius: 4px; }
+.user .msg-bubble { background: linear-gradient(135deg,var(--primary),var(--accent)); color: #0f172a; font-weight: 500; border-bottom-right-radius: 4px; }
+.chatbot-quick { padding: 0 10px 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+.quick-btn { padding: 5px 10px; border-radius: 50px; background: var(--surface); border: 1px solid var(--border); font-size: 0.72rem; color: var(--text2); cursor: pointer; transition: var(--transition); }
+.quick-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chatbot-input { padding: 10px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+.chatbot-input input { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; color: var(--text); font-size: 0.83rem; outline: none; font-family: 'Inter',sans-serif; transition: var(--transition); }
+.chatbot-input input:focus { border-color: var(--primary); }
+.chatbot-input button { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #0f172a; border: none; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.chatbot-input button:hover { background: var(--accent); }
+.typing-indicator { display: flex; gap: 4px; align-items: center; padding: 9px 13px; background: var(--surface2); border-radius: 13px; border-bottom-left-radius: 4px; width: fit-content; }
+.typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); animation: typingBounce 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2){animation-delay:0.2s} .typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes typingBounce{0%,80%,100%{transform:scale(1);opacity:0.5}40%{transform:scale(1.3);opacity:1}}
+
+::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .result-cards{grid-template-columns:1fr}
+  .result-charts{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:1fr}
+  .sim-result-box{grid-template-columns:1fr;gap:12px}
+  .sim-arrow{display:none}
+  .nav-links{display:none;position:fixed;inset:0;top:68px;background:var(--bg);flex-direction:column;align-items:center;padding:32px 24px;gap:12px;z-index:900}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+}
+@media(max-width:480px){
+  .result-container{padding:80px 14px 40px}
+  .result-actions{flex-direction:column}
+  .logout-card{padding:32px 24px}
+  .logout-actions{flex-direction:column}
+  .chatbot-box{width:calc(100vw-40px)}
+}
+</style>
+</head>
+<body class="dark-mode" id="appBody">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <i class="fas fa-leaf logo-icon"></i>
+      <span>GreenShift <span class="accent">AI</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="result.html" class="active">Results</a></li>
+      <!-- Auth nav item – updated by JS -->
+      <li id="authNavItem"><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="darkModeToggle" class="icon-btn" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== RESULT PAGE ===================== -->
+<div class="result-container">
+
+  <!-- Header -->
+  <div class="result-header">
+    <span class="section-tag">AI Analysis Complete</span>
+    <h1>Your Carbon <span class="gradient-text">Footprint Report</span></h1>
+    <!-- Score Ring -->
+    <div class="result-score-ring">
+      <svg class="ring-svg" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="13"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="url(#ringGrad)" stroke-width="13"
+          stroke-dasharray="553" id="resultRingCircle" stroke-dashoffset="553"
+          stroke-linecap="round" transform="rotate(-90 100 100)"
+          style="transition:stroke-dashoffset 1.6s cubic-bezier(0.4,0,0.2,1)"/>
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#4ade80"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="score-center">
+        <span class="score-val" id="resultTotalCarbon">--</span>
+        <span class="score-unit">tons CO₂/yr</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="result-cards">
+    <div class="result-card glass">
+      <div class="result-card-icon">🌡️</div>
+      <div class="result-card-val" id="rcTotalCarbon">--</div>
+      <div class="result-card-label">Total CO₂ (tons/yr)</div>
+    </div>
+    <div class="result-card glass">
+      <div class="result-card-icon" id="rcBadgeIcon">🏅</div>
+      <div class="result-card-val" id="rcEcoScore" style="color:#3b82f6">--</div>
+      <div class="result-card-label">Eco Score / 100</div>
+      <div class="eco-level-tag" id="rcEcoLevel">--</div>
+    </div>
+    <div class="result-card glass">
+      <div class="result-card-icon">🌳</div>
+      <div class="result-card-val" id="rcTrees" style="color:#f59e0b">--</div>
+      <div class="result-card-label">Trees needed to offset</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="result-charts">
+    <div class="chart-card glass">
+      <div class="chart-title"><i class="fas fa-chart-pie"></i> Emission Breakdown</div>
+      <div class="chart-wrap"><canvas id="resultPieChart"></canvas></div>
+    </div>
+    <div class="chart-card glass">
+      <div class="chart-title"><i class="fas fa-chart-bar"></i> You vs India vs World</div>
+      <div class="chart-wrap"><canvas id="resultBarChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- AI Insights -->
+  <div class="insight-section glass">
+    <div class="insight-title"><i class="fas fa-brain"></i> AI Sustainability Insights</div>
+    <div id="insightList">
+      <div style="text-align:center;padding:32px;color:var(--text3)">
+        <i class="fas fa-calculator" style="font-size:2rem;display:block;margin-bottom:12px"></i>
+        Complete the calculator to see your personalized AI insights.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CARBON REDUCTION SIMULATOR – FULLY WORKING
+  ============================================================ -->
+  <div class="simulator-section glass" id="simulatorSection">
+    <div class="sim-title"><i class="fas fa-sliders-h"></i> Carbon Reduction Simulator</div>
+    <p class="sim-sub">
+      Move the sliders to simulate how different lifestyle changes reduce your carbon footprint in real-time.
+      Results update instantly as you drag! 🎯
+    </p>
+
+    <!-- No data state -->
+    <div id="simNoData" class="sim-no-data" style="display:none">
+      <i class="fas fa-calculator"></i>
+      <p>No calculation found. <a href="calculator.html">Run the Carbon Calculator first!</a></p>
+    </div>
+
+    <!-- Sliders Grid -->
+    <div id="simContent">
+      <div class="sim-grid">
+
+        <!-- Slider 1: Transport -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-car"></i> Reduce car travel</span>
+            <span class="sim-item-val" id="simCarVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simCar" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simCarSave">Slide to simulate</div>
+        </div>
+
+        <!-- Slider 2: Energy -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-solar-panel"></i> Switch to renewables</span>
+            <span class="sim-item-val" id="simEnergyVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simEnergy" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simEnergySave">Slide to simulate</div>
+        </div>
+
+        <!-- Slider 3: Food -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-leaf"></i> Shift to plant-based diet</span>
+            <span class="sim-item-val" id="simFoodVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simFood" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simFoodSave">Slide to simulate</div>
+        </div>
+
+        <!-- Slider 4: Lifestyle -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-shopping-bag"></i> Cut lifestyle purchases</span>
+            <span class="sim-item-val" id="simLifeVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simLife" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simLifeSave">Slide to simulate</div>
+        </div>
+
+        <!-- Slider 5: Waste -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-recycle"></i> Improve recycling & waste</span>
+            <span class="sim-item-val" id="simWasteVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simWaste" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simWasteSave">Slide to simulate</div>
+        </div>
+
+        <!-- Slider 6: Flights -->
+        <div class="sim-item">
+          <div class="sim-item-header">
+            <span class="sim-item-label"><i class="fas fa-plane"></i> Reduce flights</span>
+            <span class="sim-item-val" id="simFlightVal">0%</span>
+          </div>
+          <input type="range" class="sim-slider" id="simFlight" min="0" max="100" value="0" step="1"/>
+          <div class="sim-saving-mini" id="simFlightSave">Slide to simulate</div>
+        </div>
+
+      </div><!-- end sim-grid -->
+
+      <!-- Result Box -->
+      <div class="sim-result-box" id="simResultBox">
+        <div class="sim-result-col">
+          <div class="sim-result-label">Original Footprint</div>
+          <div class="sim-result-val original" id="simOrigVal">-- t</div>
+          <div class="sim-result-sub">CO₂/year</div>
+        </div>
+        <div class="sim-result-col">
+          <div class="sim-arrow">→</div>
+        </div>
+        <div class="sim-result-col">
+          <div class="sim-result-label">After Changes</div>
+          <div class="sim-result-val" id="simNewVal">-- t</div>
+          <div class="sim-result-sub" id="simSaving" style="color:var(--accent)">Move sliders above ↑</div>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div style="text-align:center">
+        <button class="sim-reset-btn" onclick="resetSimulator()">
+          <i class="fas fa-undo"></i> Reset All Sliders
+        </button>
+      </div>
+
+    </div><!-- end simContent -->
+  </div><!-- end simulator-section -->
+
+  <!-- Leaflet Map -->
+  <div class="map-section glass">
+    <div class="chart-title"><i class="fas fa-map-marked-alt"></i> Global Emissions Map</div>
+    <p style="font-size:0.83rem;color:var(--text2)">Your footprint vs cities & countries worldwide. Click markers for details.</p>
+    <div id="leafletMap"></div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="result-actions">
+    <a href="calculator.html" class="btn-primary"><i class="fas fa-redo"></i> Recalculate</a>
+    <a href="history.html" class="btn-secondary"><i class="fas fa-history"></i> View History</a>
+    <a href="dashboard.html" class="btn-secondary"><i class="fas fa-chart-pie"></i> Dashboard</a>
+  </div>
+</div><!-- end result-container -->
+
+<!-- ===================== LOGOUT MODAL ===================== -->
+<div class="logout-overlay" id="logoutOverlay">
+  <div class="logout-card glass">
+    <div class="logout-icon"><i class="fas fa-sign-out-alt"></i></div>
+    <h2>Logout Confirmation</h2>
+    <p>Are you sure you want to logout from <strong>GreenShift AI</strong>?<br/>
+    Your data is saved locally and will be here when you return. 🌿</p>
+    <div class="logout-actions">
+      <button class="btn-cancel" onclick="closeLogout()"><i class="fas fa-times"></i> Cancel</button>
+      <button class="btn-logout-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Yes, Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHATBOT ===================== -->
+<div class="chatbot-widget">
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chatbot-header">
+      <div class="chatbot-title"><i class="fas fa-robot"></i> EcoBot – AI Assistant</div>
+      <button class="chatbot-close" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Hi! I'm EcoBot. Try the simulator to see how lifestyle changes reduce your footprint! Ask me anything about sustainability.</div>
+      </div>
+    </div>
+    <div class="chatbot-quick">
+      <button class="quick-btn" onclick="sendQuick('How to reduce carbon footprint?')">Reduce footprint</button>
+      <button class="quick-btn" onclick="sendQuick('What is carbon neutral?')">Carbon neutral</button>
+      <button class="quick-btn" onclick="sendQuick('Best eco transport?')">Eco transport</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask EcoBot..." onkeypress="if(event.key==='Enter')sendChat()"/>
+      <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chatbot-toggle" onclick="toggleChatbot()">
+    <i class="fas fa-robot"></i>
+    <span class="chat-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification" style="display:none">
+  <i class="fas fa-check-circle"></i>
+  <span id="notifText">Success</span>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+'use strict';
+// ============================================================
+//  GREENSHIFT AI – RESULT PAGE FULL JAVASCRIPT
+//  Includes: Dark Mode, Auth, Charts, Simulator, Map, Chatbot, Logout
+// ============================================================
+
+// ---- CONSTANTS ----
+const INDIA_AVG  = 1.9;
+const GLOBAL_AVG = 7.1;
+
+// ---- DARK MODE ----
+function applyTheme(theme) {
+  const body = document.getElementById('appBody');
+  body.className = theme === 'dark' ? 'dark-mode' : 'light-mode';
+  const icon = document.querySelector('#darkModeToggle i');
+  if (icon) icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('gs_theme', theme);
+}
+document.getElementById('darkModeToggle').addEventListener('click', () => {
+  const isDark = document.getElementById('appBody').classList.contains('dark-mode');
+  applyTheme(isDark ? 'light' : 'dark');
+});
+applyTheme(localStorage.getItem('gs_theme') || 'dark');
+
+// ---- HAMBURGER ----
+document.getElementById('hamburger').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ---- NAVBAR SCROLL ----
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ---- NOTIFICATION ----
+function showNotification(msg, type = 'success') {
+  const n = document.getElementById('notification');
+  const t = document.getElementById('notifText');
+  n.className = 'notification ' + type;
+  n.querySelector('i').className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+  t.textContent = msg;
+  n.style.display = 'flex'; n.style.opacity = '1';
+  setTimeout(() => {
+    n.style.opacity = '0';
+    setTimeout(() => { n.style.display = 'none'; n.style.opacity = '1'; }, 400);
+  }, 3200);
+}
+
+// ---- AUTH NAV ----
+function updateAuthNav() {
+  const user = JSON.parse(localStorage.getItem('gs_user') || 'null');
+  const authNavItem = document.getElementById('authNavItem');
+  if (!authNavItem) return;
+  if (user) {
+    authNavItem.innerHTML = `
+      <a href="#" onclick="showLogoutModal();return false;" class="btn-logout">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>`;
+  } else {
+    authNavItem.innerHTML = `<a href="login.html" class="btn-nav">Login</a>`;
+  }
+}
+
+// ============================================================
+//  LOGOUT SYSTEM
+// ============================================================
+function showLogoutModal() {
+  document.getElementById('logoutOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLogout() {
+  document.getElementById('logoutOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function confirmLogout() {
+  localStorage.removeItem('gs_user');
+  showNotification('Logged out successfully. See you soon! 🌿');
+  closeLogout();
+  updateAuthNav();
+  setTimeout(() => { window.location.href = 'login.html'; }, 1400);
+}
+// Close on overlay click
+document.getElementById('logoutOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeLogout();
+});
+// Close on Escape key
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLogout(); });
+
+// ============================================================
+//  UTILITY
+// ============================================================
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+// ============================================================
+//  ECO SCORE & LEVEL
+// ============================================================
+function calculateEcoScore(total) {
+  if (total <= 0.5) return 100;
+  if (total <= 1.0) return Math.round(100 - (total - 0.5) * 10);
+  if (total <= 1.9) return Math.round(95  - (total - 1.0) * 8);
+  if (total <= 2.5) return Math.round(88  - (total - 1.9) * 20);
+  if (total <= 4.0) return Math.round(76  - (total - 2.5) * 12);
+  if (total <= 7.0) return Math.round(58  - (total - 4.0) * 7);
+  return Math.max(5, Math.round(37 - (total - 7.0) * 3));
+}
+function getEcoLevel(total) {
+  if (total < 1.0) return { name:'Earth Guardian', icon:'🌍' };
+  if (total < 2.5) return { name:'Climate Hero',   icon:'🏆' };
+  if (total < 4.0) return { name:'Eco Warrior',    icon:'⚡' };
+  return { name:'Green Starter', icon:'🌱' };
+}
+
+// ============================================================
+//  AI INSIGHTS GENERATOR
+// ============================================================
+function generateInsights(result) {
+  const cats = [
+    {name:'Transport',val:result.transport,icon:'fa-car'},
+    {name:'Energy',   val:result.energy,   icon:'fa-bolt'},
+    {name:'Food',     val:result.food,     icon:'fa-utensils'},
+    {name:'Lifestyle',val:result.lifestyle,icon:'fa-shopping-bag'},
+    {name:'Waste',    val:result.waste,    icon:'fa-trash-alt'}
+  ].sort((a,b) => b.val - a.val);
+
+  const top = cats[0], second = cats[1];
+  const ins = [];
+
+  ins.push({ icon: top.icon,
+    text: `<strong>🎯 Primary Source:</strong> Your highest emission source is <strong>${top.name}</strong> at ${top.val.toFixed(2)}t CO₂/yr — <strong>${Math.round(top.val/result.total*100)}%</strong> of total. Focus here first!` });
+
+  if (result.transport > 1.2)
+    ins.push({ icon:'fa-car-side',
+      text: `<strong>🚗 Transport Action:</strong> Use public transport 3 days/week to save up to <strong>0.5 tons CO₂/yr</strong>. Consider cycling for short trips or switching to an EV.` });
+
+  if (result.energy > 0.8)
+    ins.push({ icon:'fa-solar-panel',
+      text: `<strong>⚡ Energy Tip:</strong> Solar panels can cut your energy emissions by 40–80%. Set AC to 24°C (saves 6% per degree) and use LED bulbs.` });
+
+  if (result.food > 1.5)
+    ins.push({ icon:'fa-leaf',
+      text: `<strong>🥗 Diet Impact:</strong> Reducing red meat by 50% can save <strong>0.5+ tons CO₂/yr</strong>. Try Meatless Monday — that alone saves ~0.2t/yr.` });
+
+  if (result.total > GLOBAL_AVG)
+    ins.push({ icon:'fa-exclamation-triangle',
+      text: `<strong>⚠️ Above Global Average:</strong> Your ${result.total}t exceeds the global average of ${GLOBAL_AVG}t. Use the simulator below to plan your reduction journey!` });
+  else if (result.total <= INDIA_AVG)
+    ins.push({ icon:'fa-award',
+      text: `<strong>🏆 Below India's Average!</strong> Your ${result.total}t is at or below India's average of ${INDIA_AVG}t. You're a sustainability champion — keep pushing!` });
+  else
+    ins.push({ icon:'fa-chart-line',
+      text: `<strong>📊 Good Progress:</strong> Your ${result.total}t is below the global average (${GLOBAL_AVG}t). Reduce by ${(result.total - INDIA_AVG).toFixed(1)}t more to beat India's average!` });
+
+  ins.push({ icon:'fa-tree',
+    text: `<strong>🌳 Offset Needed:</strong> ${result.trees.toLocaleString()} trees must grow for a year to absorb your ${result.total}t footprint. Consider supporting verified reforestation programs!` });
+
+  ins.push({ icon:'fa-rocket',
+    text: `<strong>🚀 Next Step:</strong> Target <strong>${top.name}</strong> first, then <strong>${second.name}</strong>. Use the Carbon Reduction Simulator below to see exactly how each change helps!` });
+
+  return ins;
+}
+
+// ============================================================
+//  CHARTS
+// ============================================================
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#94a3b8';
+
+let _pieChart = null, _barChart = null;
+const COLORS = {
+  transport:'rgba(59,130,246,0.85)', energy:'rgba(245,158,11,0.85)',
+  food:'rgba(34,197,94,0.85)', lifestyle:'rgba(168,85,247,0.85)', waste:'rgba(239,68,68,0.85)'
+};
+const BORDERS = {
+  transport:'#3b82f6',energy:'#f59e0b',food:'#22c55e',lifestyle:'#a855f7',waste:'#ef4444'
+};
+
+function initPieChart(result) {
+  const ctx = document.getElementById('resultPieChart');
+  if (!ctx) return;
+  if (_pieChart) { _pieChart.destroy(); _pieChart = null; }
+  _pieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Transport','Energy','Food','Lifestyle','Waste'],
+      datasets: [{
+        data: [result.transport, result.energy, result.food, result.lifestyle, result.waste],
+        backgroundColor: Object.values(COLORS),
+        borderColor: Object.values(BORDERS),
+        borderWidth: 2, hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '65%',
+      plugins: {
+        legend: { position:'bottom', labels:{ color:'#94a3b8', padding:14, font:{size:11} } },
+        tooltip: { callbacks: { label: c => ` ${c.label}: ${Number(c.raw).toFixed(2)}t (${Math.round(c.raw/result.total*100)}%)` } }
+      }
+    }
+  });
+}
+
+function initBarChart(result) {
+  const ctx = document.getElementById('resultBarChart');
+  if (!ctx) return;
+  if (_barChart) { _barChart.destroy(); _barChart = null; }
+  _barChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['You','India Avg','Global Avg'],
+      datasets: [{
+        label: 'CO₂ (tons/yr)',
+        data: [result.total, INDIA_AVG, GLOBAL_AVG],
+        backgroundColor: ['rgba(34,197,94,0.85)','rgba(74,222,128,0.65)','rgba(239,68,68,0.75)'],
+        borderColor: ['#22c55e','#4ade80','#ef4444'],
+        borderWidth: 2, borderRadius: 10, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{ display:false }, tooltip:{ callbacks:{ label: c => ` ${Number(c.raw).toFixed(2)} tons CO₂/person/yr` } } },
+      scales: {
+        x: { grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#94a3b8'} },
+        y: { grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#94a3b8'}, title:{display:true,text:'tons CO₂/yr',color:'#64748b'} }
+      }
+    }
+  });
+}
+
+// ============================================================
+//  CARBON REDUCTION SIMULATOR – FULLY WORKING
+// ============================================================
+let _originalResult = null;  // store original result for simulator
+
+function initSimulator(result) {
+  _originalResult = result;
+
+  if (!result) {
+    document.getElementById('simNoData').style.display = 'block';
+    document.getElementById('simContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('simNoData').style.display = 'none';
+  document.getElementById('simContent').style.display = 'block';
+
+  // Set original value display
+  setText('simOrigVal', result.total + 't');
+  setText('simNewVal', result.total + 't');
+
+  // Bind all sliders
+  const sliders = ['simCar','simEnergy','simFood','simLife','simWaste','simFlight'];
+  sliders.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = 0;
+      el.addEventListener('input', updateSimulator);
+    }
+  });
+
+  updateSimulator();
+}
+
+function updateSimulator() {
+  if (!_originalResult) return;
+  const r = _originalResult;
+
+  // Read slider values
+  const carPct    = parseInt(document.getElementById('simCar')?.value    || 0);
+  const energyPct = parseInt(document.getElementById('simEnergy')?.value || 0);
+  const foodPct   = parseInt(document.getElementById('simFood')?.value   || 0);
+  const lifePct   = parseInt(document.getElementById('simLife')?.value   || 0);
+  const wastePct  = parseInt(document.getElementById('simWaste')?.value  || 0);
+  const flightPct = parseInt(document.getElementById('simFlight')?.value || 0);
+
+  // Update percentage labels
+  setText('simCarVal',    carPct    + '%');
+  setText('simEnergyVal', energyPct + '%');
+  setText('simFoodVal',   foodPct   + '%');
+  setText('simLifeVal',   lifePct   + '%');
+  setText('simWasteVal',  wastePct  + '%');
+  setText('simFlightVal', flightPct + '%');
+
+  // Update slider track fill color (visual feedback)
+  updateSliderFill('simCar',    carPct);
+  updateSliderFill('simEnergy', energyPct);
+  updateSliderFill('simFood',   foodPct);
+  updateSliderFill('simLife',   lifePct);
+  updateSliderFill('simWaste',  wastePct);
+  updateSliderFill('simFlight', flightPct);
+
+  // Calculate new values for each category
+  // Transport = car + bike + public + flights. Slider affects car portion (~70%) + flight portion
+  const carReduction    = r.transport * 0.70 * (carPct    / 100);
+  const flightReduction = r.transport * 0.30 * (flightPct / 100);
+  const newTransport    = Math.max(0, r.transport - carReduction - flightReduction);
+
+  const newEnergy    = Math.max(0, r.energy    * (1 - energyPct / 100));
+  const newFood      = Math.max(0, r.food      * (1 - foodPct   / 100));
+  const newLifestyle = Math.max(0, r.lifestyle * (1 - lifePct   / 100));
+  const newWaste     = Math.max(0, r.waste     * (1 - wastePct  / 100));
+
+  const newTotal = +(newTransport + newEnergy + newFood + newLifestyle + newWaste).toFixed(2);
+  const saving   = +(r.total - newTotal).toFixed(2);
+  const savingPct = Math.round((saving / r.total) * 100);
+
+  // Update result box
+  setText('simNewVal', newTotal + 't');
+
+  const savingEl = document.getElementById('simSaving');
+  if (savingEl) {
+    if (saving > 0) {
+      savingEl.textContent = `✅ Saving ${saving}t CO₂/yr (${savingPct}% reduction!)`;
+      savingEl.style.color = '#4ade80';
+    } else {
+      savingEl.textContent = 'Move sliders above ↑ to simulate changes';
+      savingEl.style.color = 'var(--text3)';
+    }
+  }
+
+  // Update individual category savings in mini labels
+  updateMiniSave('simCarSave',    r.transport * 0.70 * (carPct / 100),    carPct);
+  updateMiniSave('simEnergySave', r.energy    * (energyPct / 100),         energyPct);
+  updateMiniSave('simFoodSave',   r.food      * (foodPct   / 100),         foodPct);
+  updateMiniSave('simLifeSave',   r.lifestyle * (lifePct   / 100),         lifePct);
+  updateMiniSave('simWasteSave',  r.waste     * (wastePct  / 100),         wastePct);
+  updateMiniSave('simFlightSave', r.transport * 0.30 * (flightPct / 100), flightPct);
+
+  // Highlight result box if saving is significant
+  const box = document.getElementById('simResultBox');
+  if (box) {
+    if (saving > 0.5) {
+      box.style.borderColor = 'rgba(34,197,94,0.5)';
+      box.style.background = 'linear-gradient(135deg,rgba(34,197,94,0.12),rgba(74,222,128,0.06))';
+    } else if (saving > 0) {
+      box.style.borderColor = 'rgba(34,197,94,0.3)';
+      box.style.background = 'linear-gradient(135deg,rgba(34,197,94,0.08),rgba(74,222,128,0.04))';
+    } else {
+      box.style.borderColor = 'rgba(255,255,255,0.15)';
+      box.style.background = 'var(--surface2)';
+    }
+  }
+}
+
+function updateMiniSave(id, savingVal, pct) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (pct === 0) {
+    el.textContent = 'Slide to simulate';
+    el.className = 'sim-saving-mini';
+  } else {
+    el.textContent = `Saving ~${savingVal.toFixed(2)}t CO₂/yr`;
+    el.className = 'sim-saving-mini active';
+  }
+}
+
+function updateSliderFill(id, pct) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const green = `rgba(34,197,94,0.8)`;
+  const gray  = `rgba(255,255,255,0.15)`;
+  el.style.background = `linear-gradient(to right, ${green} ${pct}%, ${gray} ${pct}%)`;
+}
+
+function resetSimulator() {
+  ['simCar','simEnergy','simFood','simLife','simWaste','simFlight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = 0;
+  });
+  updateSimulator();
+  showNotification('Simulator reset to original values.');
+}
+
+// ============================================================
+//  LEAFLET MAP
+// ============================================================
+let _leafletMap = null;
+
+function initLeafletMap(result) {
+  const mapEl = document.getElementById('leafletMap');
+  if (!mapEl || typeof L === 'undefined') return;
+
+  if (_leafletMap) { _leafletMap.remove(); _leafletMap = null; }
+
+  try {
+    _leafletMap = L.map('leafletMap', { scrollWheelZoom: false }).setView([20, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+    }).addTo(_leafletMap);
+
+    const colorForVal = v => v <= 2 ? '#22c55e' : v <= 4 ? '#f59e0b' : v <= 7 ? '#fb923c' : '#ef4444';
+
+    const makeIcon = (val, size = 38) => L.divIcon({
+      html: `<div style="background:${colorForVal(val)};width:${size}px;height:${size}px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:${Math.max(9,size/4)}px;border:3px solid rgba(255,255,255,0.9);box-shadow:0 4px 14px rgba(0,0,0,0.4)">${val}</div>`,
+      className: '', iconSize: [size, size], iconAnchor: [size/2, size/2], popupAnchor: [0, -(size/2)]
+    });
+
+    const points = [
+      { name:'📍 You',       lat:20.59, lng:78.96,   val:result.total, size:52, note:'Your personal footprint' },
+      { name:'🇮🇳 India',    lat:22.37, lng:82.28,   val:1.9,  note:'India national average' },
+      { name:'🌍 Global',    lat:35.00, lng:10.00,   val:7.1,  note:'Global average per capita' },
+      { name:'🇺🇸 USA',      lat:37.09, lng:-95.71,  val:14.5, note:'USA per capita' },
+      { name:'🇨🇳 China',    lat:35.86, lng:104.19,  val:8.2,  note:'China per capita' },
+      { name:'🇩🇪 Germany',  lat:51.16, lng:10.45,   val:9.1,  note:'Germany per capita' },
+      { name:'🇸🇪 Sweden',   lat:60.12, lng:18.64,   val:3.5,  note:'Sweden per capita' },
+      { name:'🇧🇷 Brazil',   lat:-14.23,lng:-51.92,  val:2.3,  note:'Brazil per capita' },
+      { name:'🇯🇵 Japan',    lat:36.20, lng:138.25,  val:8.7,  note:'Japan per capita' },
+      { name:'🇬🇧 UK',       lat:55.37, lng:-3.43,   val:5.5,  note:'United Kingdom per capita' },
+      { name:'🇵🇰 Pakistan', lat:30.37, lng:69.34,   val:0.9,  note:'Pakistan per capita' },
+      { name:'🇳🇬 Nigeria',  lat:9.08,  lng:8.67,    val:0.6,  note:'Nigeria per capita' },
+    ];
+
+    points.forEach(p => {
+      L.marker([p.lat, p.lng], { icon: makeIcon(p.val, p.size || 40) })
+        .addTo(_leafletMap)
+        .bindPopup(`<b>${p.name}</b><br/><span style="color:#22c55e;font-weight:800;font-size:1.1rem">${p.val}t</span> CO₂/person/yr<br/><small style="color:#888">${p.note}</small>`);
+    });
+
+    // Legend
+    const legend = L.control({ position: 'bottomright' });
+    legend.onAdd = () => {
+      const div = L.DomUtil.create('div');
+      div.innerHTML = `<div style="background:rgba(15,23,42,0.92);color:#f1f5f9;padding:10px 14px;border-radius:10px;font-family:Inter,sans-serif;font-size:0.72rem;border:1px solid rgba(255,255,255,0.1)">
+        <strong style="color:#22c55e;display:block;margin-bottom:6px">CO₂/person/yr</strong>
+        <div><span style="color:#22c55e">●</span> &lt;2t Low</div>
+        <div><span style="color:#f59e0b">●</span> 2–4t Moderate</div>
+        <div><span style="color:#fb923c">●</span> 4–7t High</div>
+        <div><span style="color:#ef4444">●</span> &gt;7t Very High</div>
+      </div>`;
+      return div;
+    };
+    legend.addTo(_leafletMap);
+
+  } catch(e) {
+    console.warn('Map error:', e);
+    const mapEl2 = document.getElementById('leafletMap');
+    if (mapEl2) mapEl2.innerHTML = '<div style="height:320px;display:flex;align-items:center;justify-content:center;color:#64748b;flex-direction:column;gap:12px"><i class="fas fa-map" style="font-size:3rem"></i><p>Map requires an internet connection</p></div>';
+  }
+}
+
+// ============================================================
+//  LOAD RESULT (main entry)
+// ============================================================
+function loadResult(result) {
+  if (!result) {
+    setText('resultTotalCarbon', '0');
+    setText('rcTotalCarbon', '0t');
+    setText('rcEcoScore', '--');
+    setText('rcEcoLevel', 'Complete calculator first');
+    setText('rcTrees', '--');
+    initSimulator(null);
+    return;
+  }
+
+  // Ring animation
+  const ring = document.getElementById('resultRingCircle');
+  if (ring) {
+    const score = Math.min(result.ecoScore / 100, 1);
+    setTimeout(() => { ring.style.strokeDashoffset = 553 - (score * 553); }, 400);
+  }
+
+  // KPI
+  setText('resultTotalCarbon', result.total);
+  setText('rcTotalCarbon', result.total + 't');
+  setText('rcEcoScore', result.ecoScore);
+  const level = result.ecoLevel || { name: getEcoLevel(result.total).name, icon: getEcoLevel(result.total).icon };
+  setText('rcEcoLevel', (level.icon || '') + ' ' + (level.name || ''));
+  setText('rcTrees', Number(result.trees).toLocaleString());
+  const badge = document.getElementById('rcBadgeIcon');
+  if (badge) badge.textContent = level.icon || '🏅';
+
+  // Charts
+  initPieChart(result);
+  initBarChart(result);
+
+  // AI Insights
+  const insights = generateInsights(result);
+  const container = document.getElementById('insightList');
+  if (container) {
+    container.innerHTML = insights.map(ins =>
+      `<div class="insight-item">
+        <i class="fas ${ins.icon}"></i>
+        <p>${ins.text}</p>
+      </div>`
+    ).join('');
+  }
+
+  // Simulator
+  initSimulator(result);
+
+  // Map (delayed so page renders first)
+  setTimeout(() => initLeafletMap(result), 500);
+}
+
+// ============================================================
+//  CHATBOT
+// ============================================================
+const CHATBOT_KB = [
+  { keys:['carbon footprint','what is','define'], ans:'🌍 A carbon footprint is the total CO₂ equivalent emitted by your activities.<br/>🌏 Global avg: <b>7.1t/yr</b> | 🇮🇳 India avg: <b>1.9t/yr</b> | 🎯 Paris target: <b>2.5t/yr</b>' },
+  { keys:['reduce','lower','cut','minimize'], ans:'✅ Top ways to reduce:<br/>🚗 Use public transport or cycle<br/>🥗 Eat less meat (Meatless Monday!)<br/>⚡ Switch to solar/renewable energy<br/>♻️ Recycle & compost<br/>✈️ Reduce flights' },
+  { keys:['transport','car','drive','ev','electric vehicle'], ans:'🚗 Transport tips:<br/>• EV emits 0.05 kg CO₂/km vs petrol 0.19 kg/km<br/>• Public transport saves 70% vs solo driving<br/>• Cycling = 0 emissions!<br/>• Work from home = saves ~0.4t/yr' },
+  { keys:['food','diet','meat','vegan','vegetarian'], ans:'🥗 Diet impact:<br/>🥩 Non-veg: ~2.5t/yr<br/>🥚 Eggetarian: ~1.4t/yr<br/>🌱 Vegetarian: ~1.0t/yr<br/>🌿 Vegan: ~0.5t/yr<br/><b>Beef emits 60x more than peas!</b>' },
+  { keys:['energy','electricity','solar','ac'], ans:'⚡ Energy tips:<br/>☀️ Solar panels: 40-80% reduction<br/>💡 LED bulbs: 90% less energy<br/>❄️ AC at 24°C (not 18°C): saves 30%<br/>🔌 Unplug standby devices' },
+  { keys:['offset','tree','plant'], ans:'🌳 Offsetting:<br/>• 1 tree absorbs ~22 kg CO₂/yr<br/>• 1 ton CO₂ = ~45 trees needed<br/>• Support: Gold Standard, Plan Vivo<br/>⚠️ Offset complements, not replaces, reducing!' },
+  { keys:['flight','plane','aviation'], ans:'✈️ Aviation facts:<br/>• Domestic flight: ~255 kg CO₂<br/>• Long haul: ~1800 kg CO₂<br/>• Mumbai→London return: ~2.1t CO₂!<br/>✅ Take train for <700km journeys' },
+  { keys:['simulator','slider','how does'], ans:'🎛️ The simulator lets you drag sliders to simulate lifestyle changes. Each slider reduces that category by the chosen %. Results update in real-time showing your new footprint and CO₂ saved!' },
+  { keys:['eco score','score','level','badge'], ans:'📊 Eco Score system:<br/>🌍 Earth Guardian: 90+ | <1t<br/>🏆 Climate Hero: 75+ | <2.5t<br/>⚡ Eco Warrior: 55+ | <4t<br/>🌱 Green Starter: 35+ | <6t' },
+  { keys:['hello','hi','hey','help'], ans:'👋 Hi! I\'m EcoBot! I can help with:<br/>🌍 Carbon footprint info<br/>🚗 Transport tips<br/>🥗 Diet advice<br/>⚡ Energy saving<br/>♻️ Waste reduction<br/>Try the simulator to see changes in real-time!' },
+];
+
+function findBotResponse(msg) {
+  const lower = msg.toLowerCase();
+  for (const item of CHATBOT_KB) {
+    if (item.keys.some(k => lower.includes(k))) return item.ans;
+  }
+  return '🤔 Great question! Try asking about: <b>transport, food, energy, flights, eco score,</b> or <b>carbon offsetting</b>. I\'m here to help! 🌿';
+}
+
+function toggleChatbot() {
+  const box = document.getElementById('chatbotBox');
+  box.classList.toggle('open');
+  if (box.classList.contains('open')) {
+    document.getElementById('chatBadge').style.display = 'none';
+    setTimeout(() => document.getElementById('chatInput').focus(), 200);
+  }
+}
+
+function addMsg(text, type) {
+  const c = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${type}`;
+  div.innerHTML = `<div class="msg-bubble">${text}</div>`;
+  c.appendChild(div);
+  c.scrollTop = c.scrollHeight;
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  addMsg(msg, 'user');
+  inp.value = '';
+  // Typing indicator
+  const c = document.getElementById('chatMessages');
+  const t = document.createElement('div');
+  t.className = 'chat-msg bot'; t.id = 'typing';
+  t.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  c.appendChild(t); c.scrollTop = c.scrollHeight;
+  setTimeout(() => { t.remove(); addMsg(findBotResponse(msg), 'bot'); }, 700 + Math.random()*500);
+}
+function sendQuick(msg) { document.getElementById('chatInput').value = msg; sendChat(); }
+
+// ============================================================
+//  INIT ON PAGE LOAD
+// ============================================================
+window.addEventListener('load', () => {
+  updateAuthNav();
+  const result = JSON.parse(localStorage.getItem('gs_lastResult') || 'null');
+  loadResult(result);
+});
+</script>
+</body>
+</html>

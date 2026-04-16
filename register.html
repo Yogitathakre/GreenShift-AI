@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Register – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body class="dark-mode" id="appBody">
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a>
+    <div class="nav-actions"><button id="darkModeToggle" class="icon-btn"><i class="fas fa-moon"></i></button></div>
+  </div>
+</nav>
+<div class="auth-page">
+  <div class="auth-card glass fade-in" style="max-width:500px">
+    <div class="auth-logo"><a href="index.html" class="logo" style="justify-content:center;display:flex"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a></div>
+    <h2 class="auth-title">Create Account 🌱</h2>
+    <p class="auth-sub">Join thousands tracking their carbon footprint</p>
+    <div class="form-group" id="fg-rname">
+      <label>Full Name</label>
+      <input type="text" id="regName" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-rname')"/>
+      <div class="error-msg" id="err-rname">Name is required.</div>
+    </div>
+    <div class="form-group" id="fg-remail">
+      <label>Email Address</label>
+      <input type="email" id="regEmail" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-remail')"/>
+      <div class="error-msg" id="err-remail">Valid email required.</div>
+    </div>
+    <div class="form-group" id="fg-rpass" style="position:relative">
+      <label>Password</label>
+      <input type="password" id="regPass" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-rpass');updateStrength(this.value)" style="padding-right:48px" autocomplete="new-password"/>
+      <button class="toggle-pass" onclick="togglePassVis('regPass',this)" type="button"><i class="fas fa-eye"></i></button>
+      <div class="strength-bar">
+        <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel">Enter a password</div>
+      </div>
+    </div>
+    <div class="form-group" id="fg-rconf" style="position:relative">
+      <label>Confirm Password</label>
+      <input type="password" id="regConf" class="calc-input" placeholder=" " oninput="handleFloatLabel(this,'fg-rconf')" style="padding-right:48px" autocomplete="new-password"/>
+      <button class="toggle-pass" onclick="togglePassVis('regConf',this)" type="button"><i class="fas fa-eye"></i></button>
+      <div class="error-msg" id="err-rconf">Passwords do not match.</div>
+    </div>
+    <label class="check-label" style="margin-bottom:24px;display:flex;gap:10px"><input type="checkbox" id="agreeTerms"/> I agree to the Terms of Service & Privacy Policy</label>
+    <button class="auth-btn" onclick="handleRegister()">Create Account <i class="fas fa-leaf"></i></button>
+    <div class="auth-divider">or</div>
+    <p class="auth-footer-link" style="text-align:center">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+<div class="notification" id="notification" style="display:none"><i class="fas fa-check-circle"></i><span id="notifText">Success</span></div>
+<script src="js/darkmode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

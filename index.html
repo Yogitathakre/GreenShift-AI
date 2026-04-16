@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GreenShift AI – Carbon Footprint Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body class="dark-mode" id="appBody">
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="leaf-spinner"><i class="fas fa-leaf"></i></div>
+    <p>GreenShift AI</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <i class="fas fa-leaf logo-icon"></i>
+      <span>GreenShift <span class="accent">AI</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="calculator.html">Carbon Calculator</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="#about">About</a></li>
+      <li id="authNavItem"><a href="login.html" class="btn-nav">Login</a></li>
+    </ul>
+    <script>
+  (function() {
+    var user = localStorage.getItem('gs_user');
+    var item = document.getElementById('authNavItem');
+    if (!item) return;
+    if (user) {
+      item.innerHTML =
+        '<a href="logout.html" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:8px;font-weight:600;background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.3);">' +
+        '<i class="fas fa-sign-out-alt"></i> Logout</a>';
+    }
+  })();
+</script>
+    <div class="nav-actions">
+      <button id="darkModeToggle" class="icon-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="hero-particles" id="particles"></div></div>
+  <div class="hero-content">
+    <div class="hero-text-side">
+      <div class="hero-badge"><i class="fas fa-seedling"></i> AI-Powered Sustainability Platform</div>
+      <h1 class="hero-title">Track Your Carbon.<br/><span class="gradient-text">Shift to a Greener Future.</span></h1>
+      <p class="hero-subtitle">Harness the power of AI to analyze your carbon footprint, get personalized eco-insights, and take meaningful steps toward a sustainable tomorrow.</p>
+      <div class="hero-actions">
+        <a href="calculator.html" class="btn-primary"><i class="fas fa-calculator"></i> Start AI Carbon Analysis</a>
+        <a href="#how" class="btn-secondary"><i class="fas fa-play-circle"></i> See How It Works</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-shield-alt"></i> 100% Private</span>
+        <span><i class="fas fa-bolt"></i> Instant Analysis</span>
+        <span><i class="fas fa-brain"></i> AI-Powered</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="globe-container">
+        <div class="globe">
+          <div class="globe-ring ring1"></div>
+          <div class="globe-ring ring2"></div>
+          <div class="globe-ring ring3"></div>
+          <div class="globe-core"><i class="fas fa-globe-asia"></i></div>
+          <div class="orbit-dot dot1"><i class="fas fa-car"></i></div>
+          <div class="orbit-dot dot2"><i class="fas fa-home"></i></div>
+          <div class="orbit-dot dot3"><i class="fas fa-utensils"></i></div>
+          <div class="orbit-dot dot4"><i class="fas fa-trash"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card glass"><i class="fas fa-users stat-icon"></i><div class="stat-number" data-target="125000">0</div><div class="stat-label">Users Helped</div></div>
+      <div class="stat-card glass"><i class="fas fa-cloud stat-icon"></i><div class="stat-number" data-target="48200" data-suffix="t">0</div><div class="stat-label">CO₂ Reduced (tons)</div></div>
+      <div class="stat-card glass"><i class="fas fa-tree stat-icon"></i><div class="stat-number" data-target="320000">0</div><div class="stat-label">Trees Equivalent</div></div>
+      <div class="stat-card glass"><i class="fas fa-earth-americas stat-icon"></i><div class="stat-number" data-target="98" data-suffix="%">0</div><div class="stat-label">Accuracy Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why GreenShift AI</span>
+      <h2 class="section-title">Powerful Tools for a <span class="gradient-text">Sustainable Life</span></h2>
+      <p class="section-sub">Everything you need to understand and reduce your environmental impact.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-chart-pie"></i></div>
+        <h3>Carbon Tracking</h3>
+        <p>Detailed breakdown of CO₂ emissions across transport, energy, food, and lifestyle categories with scientific emission factors.</p>
+        <a href="calculator.html" class="feature-link">Start Tracking <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-brain"></i></div>
+        <h3>AI Sustainability Insights</h3>
+        <p>Our rule-based AI engine analyzes your data and delivers personalized, actionable sustainability tips.</p>
+        <a href="dashboard.html" class="feature-link">Explore Insights <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-chart-bar"></i></div>
+        <h3>Emission Analytics</h3>
+        <p>Compare your footprint with India and global averages. Track improvement over time with Chart.js visualizations.</p>
+        <a href="history.html" class="feature-link">View Analytics <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-map-marked-alt"></i></div>
+        <h3>Map Visualization</h3>
+        <p>See your emissions compared globally on an interactive Leaflet.js powered map visualization.</p>
+        <a href="result.html" class="feature-link">See Map <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-sliders-h"></i></div>
+        <h3>Reduction Simulator</h3>
+        <p>Use interactive sliders to simulate how lifestyle changes can reduce your carbon emissions in real-time.</p>
+        <a href="result.html" class="feature-link">Try Simulator <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card glass hover-glow">
+        <div class="feature-icon-wrap"><i class="fas fa-robot"></i></div>
+        <h3>Eco AI Chatbot</h3>
+        <p>Ask anything about sustainability. EcoBot provides instant guidance on eco-friendly living.</p>
+        <a href="#" onclick="toggleChatbot();return false;" class="feature-link">Chat Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Simple Process</span>
+      <h2 class="section-title">How <span class="gradient-text">GreenShift AI</span> Works</h2>
+    </div>
+    <div class="steps-container">
+      <div class="step-line"></div>
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-card glass">
+          <i class="fas fa-keyboard step-icon"></i>
+          <h3>Enter Lifestyle Data</h3>
+          <p>Fill in our intelligent multi-step form covering transport, energy, food, lifestyle and waste habits.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-card glass">
+          <i class="fas fa-microchip step-icon"></i>
+          <h3>AI Analyzes Emissions</h3>
+          <p>Our AI engine processes your data using scientifically-validated IPCC emission factors and models.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-card glass">
+          <i class="fas fa-lightbulb step-icon"></i>
+          <h3>Get Sustainability Insights</h3>
+          <p>Receive your eco score, detailed breakdown, comparisons, and personalized reduction strategies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card glass">
+          <div class="about-stat-row">
+            <div class="mini-stat"><span class="mini-num">2.5t</span><span class="mini-label">Your Goal</span></div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat"><span class="mini-num">7.1t</span><span class="mini-label">Global Avg</span></div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat"><span class="mini-num">1.9t</span><span class="mini-label">India Avg</span></div>
+          </div>
+          <canvas id="miniChart" width="300" height="180"></canvas>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-tag">About GreenShift AI</span>
+        <h2 class="section-title">Built for a <span class="gradient-text">Sustainable Tomorrow</span></h2>
+        <p>GreenShift AI combines data science, AI, and environmental science to help individuals understand and reduce their carbon impact using IPCC-validated emission factors.</p>
+        <p>We believe every person has the power to make a difference. By tracking and optimizing your carbon footprint, you join a global movement toward a net-zero future.</p>
+        <div class="about-badges">
+          <div class="badge-item"><i class="fas fa-check-circle"></i> Science-Backed Calculations</div>
+          <div class="badge-item"><i class="fas fa-check-circle"></i> IPCC Emission Factors</div>
+          <div class="badge-item"><i class="fas fa-check-circle"></i> India & Global Benchmarks</div>
+          <div class="badge-item"><i class="fas fa-check-circle"></i> Privacy First – 100% Local</div>
+        </div>
+        <a href="register.html" class="btn-primary" style="width:fit-content;display:inline-flex">Join GreenShift <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a>
+        <p>AI-powered carbon footprint tracking for a sustainable planet. Final Year Engineering Project.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links"><h4>Product</h4><ul><li><a href="calculator.html">Carbon Calculator</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="history.html">History</a></li><li><a href="result.html">Results</a></li></ul></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#features">Features</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Resources</h4><ul><li><a href="#">IPCC Reports</a></li><li><a href="#">Emission Factors</a></li><li><a href="#">Eco Guide</a></li><li><a href="#">Blog</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 GreenShift AI. Built with 💚 for the Planet. Final Year Engineering Project.</p></div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-widget">
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chatbot-header">
+      <div class="chatbot-title"><i class="fas fa-robot"></i> EcoBot – AI Assistant</div>
+      <button class="chatbot-close" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot"><div class="msg-bubble">👋 Hi! I'm EcoBot. Ask me anything about carbon footprints or sustainable living!</div></div>
+    </div>
+    <div class="chatbot-quick">
+      <button class="quick-btn" onclick="sendQuick('How to reduce carbon footprint?')">Reduce footprint</button>
+      <button class="quick-btn" onclick="sendQuick('What is a carbon footprint?')">What is it?</button>
+      <button class="quick-btn" onclick="sendQuick('Best eco-friendly transport?')">Eco transport</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask EcoBot..." onkeypress="if(event.key==='Enter')sendChat()"/>
+      <button id="chatSend" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chatbot-toggle" onclick="toggleChatbot()">
+    <i class="fas fa-robot"></i><span class="chat-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/app.js"></script>
+<script>
+  window.addEventListener('load',()=>{
+    setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},1800);
+    createParticles();initCounters();
+    setTimeout(()=>{
+      const ctx=document.getElementById('miniChart');
+      if(ctx){new Chart(ctx,{type:'bar',data:{labels:['Your Goal','India Avg','Global Avg'],datasets:[{data:[2.5,1.9,7.1],backgroundColor:['rgba(34,197,94,0.8)','rgba(74,222,128,0.8)','rgba(239,68,68,0.8)'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#94a3b8'}},y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#94a3b8'}}}}})}
+    },200);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard – GreenShift AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body class="dark-mode" id="appBody">
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="index.html" class="logo"><i class="fas fa-leaf logo-icon"></i><span>GreenShift <span class="accent">AI</span></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+      <a href="calculator.html" class="nav-item"><i class="fas fa-calculator"></i><span>Calculator</span></a>
+      <a href="result.html" class="nav-item"><i class="fas fa-leaf"></i><span>Results</span></a>
+      <a href="history.html" class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="logout.html" class="nav-item" 
+   style="color:#ef4444;margin-top:8px;
+          border-top:1px solid rgba(239,68,68,0.2);
+          padding-top:12px;">
+  <i class="fas fa-sign-out-alt"></i>
+  <span>Logout</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarAvatar">U</div>
+        <div><div class="user-name" id="sidebarName">User</div><div class="user-role">GreenShift Member</div></div>
+      </div>
+      <button id="darkModeToggle" class="icon-btn" style="margin-top:12px;width:100%"><i class="fas fa-moon"></i> Toggle Theme</button>
+    </div>
+  </aside>
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <div class="greeting">Good Day 🌿</div>
+      <div class="greeting-name"><span class="greeting-emoji">👋</span> Hello, <span id="dashUserName">User</span>!</div>
+      <p class="sub-greeting">Welcome to GreenShift AI – Your Sustainability Hub</p>
+    </div>
+    <!-- KPI Cards -->
+    <div class="cards-grid">
+      <div class="dash-card glass">
+        <div class="card-header"><span class="card-label">Total Carbon Footprint</span><div class="card-icon icon-green"><i class="fas fa-cloud"></i></div></div>
+        <div class="card-value" id="dashTotalCarbon" style="color:var(--primary)">N/A</div>
+        <div class="card-change">tons CO₂/year – <a href="calculator.html" style="color:var(--primary)">Calculate now</a></div>
+      </div>
+      <div class="dash-card glass">
+        <div class="card-header"><span class="card-label">Eco Score</span><div class="card-icon icon-blue"><i class="fas fa-star"></i></div></div>
+        <div class="card-value" id="dashEcoScore" style="color:#3b82f6">N/A</div>
+        <div class="card-change" id="dashEcoLevel">Calculate to see your score</div>
+      </div>
+      <div class="dash-card glass">
+        <div class="card-header"><span class="card-label">Trees Equivalent</span><div class="card-icon icon-orange"><i class="fas fa-tree"></i></div></div>
+        <div class="card-value" id="dashTrees" style="color:#f59e0b">N/A</div>
+        <div class="card-change">trees needed to offset/year</div>
+      </div>
+      <div class="dash-card glass">
+        <div class="card-header"><span class="card-label">Analyses Done</span><div class="card-icon icon-purple"><i class="fas fa-chart-bar"></i></div></div>
+        <div class="card-value" id="dashCount" style="color:#a855f7">0</div>
+        <div class="card-change">total calculations</div>
+      </div>
+    </div>
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="chart-card glass">
+        <div class="chart-title"><i class="fas fa-chart-pie"></i> Emission Breakdown</div>
+        <div class="chart-wrap"><canvas id="dashPieChart"></canvas></div>
+      </div>
+      <div class="chart-card glass">
+        <div class="chart-title"><i class="fas fa-chart-bar"></i> You vs Averages</div>
+        <div class="chart-wrap"><canvas id="dashBarChart"></canvas></div>
+      </div>
+    </div>
+    <!-- Eco Level Badges -->
+    <div class="eco-badge-section glass">
+      <div class="chart-title" style="margin-bottom:20px"><i class="fas fa-award"></i> Eco Achievement Levels</div>
+      <div class="eco-badge-grid">
+        <div class="eco-level" id="ecolvl1"><div class="eco-level-icon">🌱</div><div class="eco-level-name">Green Starter</div><div class="eco-level-pts">&lt; 6t CO₂/yr</div></div>
+        <div class="eco-level" id="ecolvl2"><div class="eco-level-icon">⚡</div><div class="eco-level-name">Eco Warrior</div><div class="eco-level-pts">&lt; 4t CO₂/yr</div></div>
+        <div class="eco-level" id="ecolvl3"><div class="eco-level-icon">🏆</div><div class="eco-level-name">Climate Hero</div><div class="eco-level-pts">&lt; 2.5t CO₂/yr</div></div>
+        <div class="eco-level" id="ecolvl4"><div class="eco-level-icon">🌍</div><div class="eco-level-name">Earth Guardian</div><div class="eco-level-pts">&lt; 1t CO₂/yr</div></div>
+      </div>
+    </div>
+    <!-- Quick Actions -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px">
+      <a href="calculator.html" class="btn-primary" style="justify-content:center"><i class="fas fa-plus"></i> New Calculation</a>
+      <a href="result.html" class="btn-secondary" style="justify-content:center"><i class="fas fa-eye"></i> View Last Result</a>
+      <a href="history.html" class="btn-secondary" style="justify-content:center"><i class="fas fa-history"></i> View History</a>
+    </div>
+  </main>
+</div>
+
+<!-- Chatbot -->
+<div class="chatbot-widget">
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chatbot-header">
+      <div class="chatbot-title"><i class="fas fa-robot"></i> EcoBot</div>
+      <button class="chatbot-close" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot"><div class="msg-bubble">👋 Hi! I'm EcoBot. Ask me about sustainability!</div></div>
+    </div>
+    <div class="chatbot-quick">
+      <button class="quick-btn" onclick="sendQuick('How to reduce carbon footprint?')">Reduce footprint</button>
+      <button class="quick-btn" onclick="sendQuick('What is eco score?')">Eco score</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask EcoBot..." onkeypress="if(event.key==='Enter')sendChat()"/>
+      <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chatbot-toggle" onclick="toggleChatbot()"><i class="fas fa-robot"></i><span class="chat-badge" id="chatBadge">1</span></button>
+</div>
+<div class="notification" id="notification" style="display:none"><i class="fas fa-check-circle"></i><span id="notifText">Success</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script>
+window.addEventListener('load', () => {
+  loadDashboard();
+});
+</script>
+</body>
+</html>
