@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌿 GreenShift AI – Carbon Footprint Tracker
 
 > **Final Year Engineering Project** | AI-Powered Carbon Footprint Tracker
@@ -192,3 +193,6 @@ Built as a Final Year Engineering Project. For educational purposes.
 ---
 
 *Built with 💚 for the Planet | GreenShift AI 2024*
+=======
+# GreenShift-AI
+>>>>>>> 10e18dd078a2363b24499f84240db604dd628289
